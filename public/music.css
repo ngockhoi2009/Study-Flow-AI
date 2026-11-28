@@ -1,0 +1,94 @@
+/* =====================================================================
+   StudyFlow AI · Vinyl player
+   ===================================================================== */
+@keyframes vinylSpin{to{transform:rotate(360deg)}}
+@keyframes eqBar{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+
+/* ---------- Launch button (small spinning record) ---------- */
+#musiclaunch.disc-btn{position:fixed;left:22px;bottom:22px;z-index:12;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:transparent;
+  box-shadow:0 8px 22px rgba(10,6,30,.45);cursor:pointer;transition:translate .2s,box-shadow .2s}
+#musiclaunch.disc-btn:hover{background:transparent;transform:none;translate:0 -2px;box-shadow:0 12px 28px rgba(10,6,30,.5)}
+#musiclaunch .vinyl{animation:vinylSpin 3.2s linear infinite;animation-play-state:paused}
+body.music-playing #musiclaunch .vinyl{animation-play-state:running}
+body.chill-active #musiclaunch.disc-btn{left:94px;bottom:26px;width:52px;height:52px;z-index:60}
+
+/* ---------- Panel ---------- */
+.music-panel{position:fixed;left:22px;bottom:92px;z-index:59;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 190px);overflow:auto;
+  padding:14px 16px 12px;border-radius:20px;color:#f4ece6;scrollbar-width:thin;
+  background:linear-gradient(160deg,rgba(38,28,24,.92),rgba(20,15,22,.92));border:1px solid rgba(255,226,190,.2);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 22px 60px rgba(0,0,0,.5);animation:mpIn .3s ease both}
+body.chill-active .music-panel{left:22px;bottom:94px}
+@keyframes mpIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.mp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mp-title{font:600 13px/1 Georgia,"Times New Roman",serif;letter-spacing:2px;text-transform:uppercase;color:#e9cfa8}
+.music-panel button{transform:none}
+.mp-x{width:28px;height:28px;padding:0;border-radius:50%;background:transparent;color:#e9d9c8;font-size:20px;line-height:1;display:grid;place-items:center}
+.mp-x:hover{background:rgba(255,255,255,.12)}
+
+/* ---------- Turntable ---------- */
+.deck{position:relative;width:100%;aspect-ratio:300/262}
+.deck-svg{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 16px rgba(0,0,0,.4))}
+.record{transform-origin:128px 134px;animation:vinylSpin 3.2s linear infinite;animation-play-state:paused}
+.arm{transform-origin:268px 38px;transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.deck.playing .record{animation-play-state:running}
+.deck.playing .arm{transform:rotate(23deg)}
+.deck-hit{position:absolute;left:3.5%;top:7%;width:76%;aspect-ratio:1;border-radius:50%;padding:0;background:transparent;border:0;cursor:pointer}
+.deck-hit:hover{background:transparent}
+.deck-hit:focus-visible{outline:2px solid #e9cfa8;outline-offset:2px}
+
+/* ---------- Now playing + controls ---------- */
+.mp-now{margin:8px 0 4px;text-align:center;min-height:20px;overflow:hidden}
+.mp-nowtext{display:block;font:italic 14px/1.4 Georgia,"Times New Roman",serif;color:#f3e3cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-ctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 12px}
+.mp-btn{width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#f4ece6;border:1px solid rgba(255,255,255,.14);transition:background .2s,color .2s}
+.mp-btn:hover{background:rgba(255,255,255,.2)}
+.mp-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mp-big{width:50px;height:50px;background:#e58aa3;border-color:transparent;color:#fff}
+.mp-big:hover{background:#d86f8d}
+.mp-big svg{width:24px;height:24px;fill:currentColor;stroke:none}
+.mp-loop{opacity:.6}
+.mp-loop.on{opacity:1;background:rgba(229,138,163,.28);border-color:rgba(229,138,163,.6);color:#ffd6e1}
+#mpLoopOne{display:none}
+.mp-loop.one #mpLoopOne{display:block}
+
+/* ---------- Add links ---------- */
+.mp-add textarea{display:block;margin:0;width:100%;resize:none;padding:8px 10px;border-radius:12px;font-size:13px;line-height:1.4;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+.mp-add textarea::placeholder{color:rgba(255,255,255,.45)}
+.mp-add textarea:focus{outline:0;border-color:rgba(229,138,163,.8)}
+.mp-addbtn{width:100%;margin-top:8px;padding:8px 14px;border-radius:12px;background:rgba(229,138,163,.9);color:#fff;font-size:14px}
+.mp-addbtn:hover{background:#e58aa3}
+
+/* ---------- Playlist ---------- */
+.mp-listhead{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 6px;font-size:12px;letter-spacing:.4px;color:#cdbdae}
+.mp-link{padding:0;background:none;border:0;border-radius:0;color:#e9b2c3;font-size:12px}
+.mp-link:hover{background:none;color:#fff;text-decoration:underline}
+.mp-list{list-style:none;margin:0;padding:0;max-height:168px;overflow:auto;scrollbar-width:thin;border-radius:12px;background:rgba(0,0,0,.2)}
+.mp-empty{padding:14px;text-align:center;font-size:13px;color:#b9a99a}
+.mp-item{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 10px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06);transition:background .15s}
+.mp-item:last-child{border-bottom:0}
+.mp-item:hover{background:rgba(255,255,255,.08)}
+.mp-item.cur{background:rgba(229,138,163,.2)}
+.mp-item.bad .mp-name{text-decoration:line-through;opacity:.5}
+.mp-idx{flex:0 0 18px;text-align:center;font-size:12px;color:#bba99a}
+.mp-eq{flex:0 0 18px;display:none;align-items:flex-end;justify-content:center;gap:2px;height:14px}
+.mp-eq i{display:block;width:3px;height:100%;background:#f3b8c8;border-radius:1px;transform-origin:bottom;animation:eqBar .9s ease-in-out infinite;animation-play-state:paused}
+.mp-eq i:nth-child(2){animation-delay:.25s}.mp-eq i:nth-child(3){animation-delay:.5s}
+.mp-item.cur .mp-idx{display:none}
+.mp-item.cur .mp-eq{display:flex}
+body.music-playing .mp-item.cur .mp-eq i{animation-play-state:running}
+.mp-name{flex:1;min-width:0;font-size:13px;color:#f1e7dd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-del{flex:0 0 24px;width:24px;height:24px;padding:0;border-radius:50%;background:transparent;color:#cdbdae;font-size:16px;line-height:1;display:grid;place-items:center}
+.mp-del:hover{background:rgba(255,255,255,.14);color:#fff}
+.mp-hint{margin:8px 2px 0;font-size:11.5px;line-height:1.45;color:#a99a8c}
+
+/* The real YouTube player stays out of sight; the record is the interface. */
+.yt-host{position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden;pointer-events:none}
+
+@media(max-width:700px){
+  #musiclaunch.disc-btn{left:12px;bottom:12px;width:48px;height:48px}
+  body.chill-active #musiclaunch.disc-btn{left:74px;bottom:14px;width:46px;height:46px}
+  .music-panel,body.chill-active .music-panel{left:12px;bottom:70px;width:calc(100vw - 24px)}
+  body.chill-active .music-panel{bottom:76px}
+}
+@media(prefers-reduced-motion:reduce){.record,#musiclaunch .vinyl{animation-duration:12s}}

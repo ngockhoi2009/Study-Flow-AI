@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow AI — Your AI Study Space</title>
+    <!-- One <link> per font so a single failure never blocks the others -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playwrite+VN:wght@300;400&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,500;1,400&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap">
+    <!-- KaTeX renders the math/physics formulas (falls back to plain text if it cannot load) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chill.css">
+    <link rel="stylesheet" href="music.css">
+</head>
+<body>
+    <svg class="sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 4.5v13c3 0 6 .5 8 2 2-1.5 5-2 8-2v-13c-3 0-6 .5-8 2z"/><path d="M12 6.5v13"/></symbol>
+<symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9.5 3.5h5M9 6h6c2.2 3.2 2.2 8.8 0 12H9c-2.2-3.2-2.2-8.8 0-12z"/><path d="M12 6v12M9.5 20.5h5"/></symbol>
+<symbol id="i-bubble" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-4.5 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8M8 13h5"/></symbol>
+<symbol id="i-weather" viewBox="0 0 24 24"><path d="M7 20a4 4 0 0 1-.3-8A5.5 5.5 0 0 1 17.3 13.3 3.4 3.4 0 0 1 17.5 20H7z"/><path d="M12 2.5v1.8M5.2 5.2l1.2 1.2M18.8 5.2l-1.2 1.2M2.8 11.5h1.8M19.4 11.5h1.8"/></symbol>
+<symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14.5a4 4 0 0 1-.3-8A5.5 5.5 0 0 1 17.3 7.8 3.4 3.4 0 0 1 17.5 14.5H7z"/><path d="M8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/></symbol>
+<symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></symbol>
+<symbol id="i-lesson" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8 9h8M8 12.5h8M8 16h5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11 4l1.9 5.6 5.6 1.9-5.6 1.9L11 19l-1.9-5.6L3.5 11.5l5.6-1.9z"/><path d="M19 3.5v4M17 5.5h4"/></symbol>
+<symbol id="i-piano" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7.5 12v7M12 12v7M16.5 12v7"/><rect x="6" y="5" width="3" height="7" rx=".8" fill="currentColor" stroke="none"/><rect x="10.5" y="5" width="3" height="7" rx=".8" fill="currentColor" stroke="none"/><rect x="15" y="5" width="3" height="7" rx=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L4 12l4.5 5M15.5 7L20 12l-4.5 5M13.5 5l-3 14"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></symbol>
+<symbol id="i-vinyl" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#15121c"/><circle cx="32" cy="32" r="28.5" fill="none" stroke="#fff" stroke-opacity=".10"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="#fff" stroke-opacity=".06"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="#fff" stroke-opacity=".10"/><circle cx="32" cy="32" r="19.5" fill="none" stroke="#fff" stroke-opacity=".06"/><circle cx="32" cy="32" r="16.5" fill="none" stroke="#fff" stroke-opacity=".09"/><path d="M9 22a24 24 0 0 1 14-12" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.6" stroke-linecap="round"/><path d="M55 42a24 24 0 0 1-14 12" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="32" r="11" fill="#e58aa3"/><circle cx="32" cy="32" r="8.2" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/><path d="M32 21.5a10.5 10.5 0 0 1 9 5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/><circle cx="32" cy="32" r="2.2" fill="#15121c"/></symbol>
+<filter id="roughEdge" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+    <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div id="petals" aria-hidden="true"></div>
+    <div id="toast" class="hidden"></div>
+
+    <nav class="modes" aria-label="Space">
+        <button id="m-doc" class="tab on"><svg class="ico "><use href="#i-book"/></svg>Study Space</button>
+        <button id="m-code" class="tab"><svg class="ico "><use href="#i-code"/></svg>Code Lab</button>
+        <button id="m-chill" class="tab"><svg class="ico "><use href="#i-moon"/></svg>Chill Space</button>
+    </nav>
+
+    <div class="wrap">
+        <header class="top">
+            <div class="brand">StudyFlow <span>AI</span></div>
+            <div class="tools">
+                <div class="timerwrap" id="timerwrap" data-phase="study">
+                    <button id="timerbtn" class="ghost" title="Pomodoro timer"><svg class="ico "><use href="#i-clock"/></svg> <span id="tlabel">Pomodoro</span></button>
+                    <div id="timerpop" class="pop hidden">
+                        <div id="tphase" class="hint">Study session</div>
+                        <div id="tdisp">25:00</div>
+                        <div class="row presets">
+                            <button class="ghost" data-s="25" data-b="5">25 / 5</button>
+                            <button class="ghost" data-s="50" data-b="10">50 / 10</button>
+                            <button class="ghost" data-s="90" data-b="20">90 / 20</button>
+                        </div>
+                        <div class="row">
+                            <label>Study (min)<input id="tstudy" type="number" min="1" max="180" value="25"></label>
+                            <label>Break (min)<input id="tbreak" type="number" min="1" max="60" value="5"></label>
+                        </div>
+                        <div class="row">
+                            <button id="tstart">Start</button>
+                            <button id="treset" class="ghost">Reset</button>
+                            <button id="tclose" class="ghost">Close</button>
+                        </div>
+                        <p class="hint">Automatically switches between study and break sessions. The timer keeps running when this panel is closed.</p>
+                    </div>
+                </div>
+                <button id="settingsbtn" class="ghost">API Settings</button>
+            </div>
+        </header>
+
+        <div id="wsbar" class="wsbar"></div>
+
+        <section id="settings" class="card hidden">
+            <label>AI provider
+                <select id="aiProvider"><option value="gemini">Gemini</option><option value="openai">ChatGPT</option><option value="claude">Claude</option></select>
+            </label>
+            <label>API Key
+                <input id="apikey" type="password" autocomplete="off" placeholder="Paste the API key for the selected AI">
+            </label>
+            <label>Model
+                <select id="model" aria-label="AI model"></select>
+            </label>
+            <p class="hint">The provider, key and model you pick here are used for study tools, Code Lab, the AI tutor and the comfort book. No model is silently substituted. Models marked (Free) work on free plans; (Pro) models need a paid plan or billing enabled on your key.</p>
+            <label class="check"><input type="checkbox" id="remember"> Remember key on this device</label>
+            <p class="hint">Keys are sent to the server only when you use the selected AI. They are not saved in server files. Use HTTPS when deploying publicly. If Remember is off, keys are cleared when you close the tab.</p>
+            <button id="savekey">Save settings</button>
+        </section>
+
+        <main>
+            <section id="chillspace" class="chill-space hidden" aria-label="Chill Space">
+                <div class="scene-stage" id="sceneStage" aria-hidden="true">
+                    <img id="imgA" class="scene-img on" alt="" src="scenes/sakura1.webp">
+                    <img id="imgB" class="scene-img" alt="">
+                    <div class="scene-shade"></div>
+                </div>
+                <canvas id="weatherCanvas" aria-hidden="true"></canvas>
+
+                <div class="chill-tl"><button id="chillSettings" class="cbtn round" aria-label="API settings" data-tip="API settings"><svg class="ico "><use href="#i-sliders"/></svg></button></div>
+                <div class="chill-tr">
+                    <button id="prevScene" class="cbtn round" aria-label="Previous scene"><svg class="ico "><use href="#i-chev-l"/></svg></button>
+                    <button id="autoScene" class="cbtn round" aria-label="Pause or play scenes"><svg class="ico"><use id="autoIcon" href="#i-pause"/></svg></button>
+                    <button id="nextScene" class="cbtn round" aria-label="Next scene"><svg class="ico "><use href="#i-chev-r"/></svg></button>
+                    <button id="sceneMenu" class="cbtn round" aria-label="Choose a scene"><svg class="ico "><use href="#i-grid"/></svg></button>
+                </div>
+                <div class="scene-picker" id="scenePicker"></div>
+
+                <button id="lessonPeek" class="cbtn peek" aria-label="Peek at your current lesson" aria-expanded="false"><svg class="ico"><use id="peekIcon" href="#i-lesson"/></svg></button>
+                <section id="lessonPanel" class="lesson-panel hidden" aria-label="Current lesson">
+                    <div id="peekTopics" class="peek-topics"></div>
+                    <div id="peekBody" class="peek-body"></div>
+                </section>
+
+                <div class="chill-dock"><div class="dock-inner">
+                    <button id="reminderBtn" class="cbtn round dock-btn" aria-label="A little reminder" data-tip="A little reminder"><svg class="ico "><use href="#i-bubble"/></svg></button>
+                    <button id="chillNoteToggle" class="cbtn round dock-btn" aria-label="Write a note to the sky" data-tip="A note to the sky"><svg class="ico "><use href="#i-lantern"/></svg></button>
+                    <button id="chillBookToggle" class="cbtn round dock-btn" aria-label="Open the little notebook" data-tip="The little notebook"><svg class="ico "><use href="#i-book"/></svg></button>
+                    <span class="dock-sep"></span>
+                    <span class="wx-wrap" id="wxWrap">
+                        <button id="weatherBtn" class="cbtn round dock-btn" aria-label="Weather effects" aria-haspopup="true" aria-expanded="false" data-tip="Weather"><svg class="ico"><use href="#i-weather"/></svg><i class="wx-badge" id="wxBadge" aria-hidden="true"></i></button>
+                        <div class="wx-menu" id="wxMenu" role="menu" aria-label="Weather effects">
+                            <button type="button" class="wx-item" role="menuitemradio" aria-checked="false" data-wx="auto"><span class="wx-ico">✨</span>Match the scene</button>
+                            <button type="button" class="wx-item" role="menuitemradio" aria-checked="false" data-wx="off"><span class="wx-ico">🌙</span>Clear sky</button>
+                            <div class="wx-sep"></div>
+                            <button type="button" class="wx-item" role="menuitemradio" aria-checked="false" data-wx="rain"><span class="wx-ico">🌧️</span>Rain</button>
+                            <button type="button" class="wx-item" role="menuitemradio" aria-checked="false" data-wx="snow"><span class="wx-ico">❄️</span>Snow</button>
+                            <button type="button" class="wx-item" role="menuitemradio" aria-checked="false" data-wx="sakura"><span class="wx-ico">🌸</span>Cherry blossoms</button>
+                            <button type="button" class="wx-item" role="menuitemradio" aria-checked="false" data-wx="autumn"><span class="wx-ico">🍁</span>Autumn leaves</button>
+                            <button type="button" class="wx-item" role="menuitemradio" aria-checked="false" data-wx="leaves"><span class="wx-ico">🍃</span>Green leaves</button>
+                        </div>
+                    </span>
+                </div></div>
+
+                <section id="chillNotePanel" class="paper-wrap hidden" aria-label="A note to the sky">
+                    <div class="paper" id="paper">
+                        <div class="paper-bg"></div>
+                        <button id="closeChillNote" class="paper-close" aria-label="Close note"><svg class="ico "><use href="#i-close"/></svg></button>
+                        <div class="paper-title hand-old">a note for the sky</div>
+                        <textarea id="skyNote" class="hand-old" maxlength="240" placeholder="Write a wish, a worry, or something you want to let go of…"></textarea>
+                        <div class="paper-bottom"><span id="noteCount" class="hand-old">0 / 240</span><button id="sendNote" class="paper-send hand-old"><svg class="ico "><use href="#i-lantern"/></svg> let it fly</button></div>
+                    </div>
+                </section>
+
+                <section class="notebook-wrap hidden" id="comfortBookPanel" aria-label="The little notebook">
+                    <div class="notebook">
+                        <span class="nb-corner tl"></span><span class="nb-corner tr"></span><span class="nb-corner bl"></span><span class="nb-corner br"></span>
+                        <div class="nb-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="nb-spine"><span></span><span></span><span></span></div>
+                        <div class="nb-page">
+                            <div class="nb-ribbon" aria-hidden="true"></div>
+                            <button id="closeComfortBook" class="nb-close" aria-label="Close notebook"><svg class="ico "><use href="#i-close"/></svg></button>
+                            <header class="nb-head"><span class="nb-orn" aria-hidden="true"></span><h3 class="nb-title">The Little Notebook</h3><span class="nb-orn r" aria-hidden="true"></span></header>
+                            <div id="comfortMessages" class="nb-messages hand-old"><p class="nb-ai">Hi, you. Take your time — the page is all yours, and I'm listening.</p></div>
+                            <form id="comfortForm" class="nb-form">
+                                <textarea id="comfortInput" class="hand" rows="2" maxlength="1200" placeholder="Write whatever is on your heart…"></textarea>
+                                <div class="nb-bottom"><span class="hand">Enter to send · Shift+Enter for a new line</span><button id="comfortSend" type="submit" class="nb-send hand">Write back <svg class="ico "><use href="#i-pen"/></svg></button></div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="bubbleLayer" class="bubble-layer" aria-hidden="true"></div>
+                <div id="lanternLayer" class="lantern-layer" aria-hidden="true"></div>
+                <div id="skyMessage" class="sky-message hand-old" aria-live="polite"></div>
+            </section>
+            <section class="card">
+                <h2>Study materials</h2>
+                <form id="uploadform">
+                    <div class="row upload-row">
+                        <input type="file" id="document" accept=".pdf,.docx,.xlsx,.pptx,.txt,.md" multiple>
+                        <span class="hint">Upload PDF, Word, Excel, PowerPoint, or text files — or import a public Google Drive link.</span>
+                    </div>
+                    <div class="drive-row"><input id="drivelink" type="url" placeholder="Paste a public Google Drive file link (optional)"><button type="button" id="driveimport" class="ghost">Import from Drive</button></div>
+                    <p class="hint">Drive import currently supports publicly shared, downloadable files only.</p>
+                    <textarea id="pastetext" rows="4" placeholder="Paste your study material here..."></textarea>
+                    <div class="summary-options row"><label>Summary detail<select id="summarydetail"><option value="concise">Concise</option><option value="medium">Medium</option></select></label><label>Summary length<select id="summarylength"><option value="veryshort">Very short</option><option value="short" selected>Short</option></select></label></div>
+                    <label class="check"><input type="checkbox" id="fcmode"> Flashcard mode: automatically create context-aware vocabulary cards, prioritizing bold terms.</label>
+                    <div class="row">
+                        <label>Subject type
+                            <select id="doctype">
+                                <option value="auto">Auto-detect</option>
+                                <option value="memory">Knowledge &amp; concepts</option>
+                                <option value="science">Math / Physics / Chemistry</option>
+                                <option value="vocab">English vocabulary</option>
+                            </select>
+                        </label>
+                        <label>Multiple files
+                            <select id="docmode">
+                                <option value="auto">Auto</option>
+                                <option value="merge">Combine</option>
+                                <option value="split">Separate by topic</option>
+                            </select>
+                        </label>
+                        <button type="submit" id="gobtn">Analyze materials</button>
+                    </div>
+                </form>
+                <p id="result" class="hint"></p>
+                <p class="hint">StudyFlow AI helps you understand and review learning materials. It is not designed to complete assignments for you.</p>
+            </section>
+
+            <section id="study" class="hidden">
+                <div id="packbar" class="chips"></div>
+                <div id="secbar" class="chips"></div>
+                <nav id="tabs"></nav>
+                <div id="panel" class="card"></div>
+            </section>
+            <section id="codemode" class="hidden" aria-label="Code Lab">
+                <div class="codepage">
+                    <div class="card codeedit">
+                        <div class="codehead"><svg class="ico "><use href="#i-code"/></svg><div><h2>Code Lab</h2><p class="hint">Paste your code to find issues and understand every key command. It reviews code you already wrote; it does not write your assignment for you.</p></div></div>
+                        <textarea id="codein" class="mono" spellcheck="false" placeholder="Paste your code here..."></textarea>
+                        <div class="row"><button id="codebtn">Review code</button><button id="codeclear" class="ghost">Clear</button></div>
+                    </div>
+                    <div id="codeout" class="codeout"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <aside id="focusWidget" class="focus-widget" aria-label="Daily goals and deadlines">
+        <div class="focus-grip" id="focusGrip" title="Drag this card">✥</div>
+        <div class="focus-switch"><button id="showDeadlines" class="focus-mode active">Deadlines</button><button id="showGoals" class="focus-mode">Today</button></div>
+        <section id="deadlineView"><form id="deadlineForm" class="focus-add"><input id="deadlineName" maxlength="70" placeholder="What is due?" required><input id="deadlineDate" type="datetime-local" required><button aria-label="Add deadline">+</button></form><div id="deadlineList" class="focus-list"></div></section>
+        <section id="goalView" class="hidden"><form id="goalForm" class="focus-add"><input id="goalName" maxlength="90" placeholder="A small goal for today" required><button aria-label="Add goal">+</button></form><div id="goalList" class="focus-list"></div></section>
+    </aside>
+    <button id="musiclaunch" class="disc-btn" title="Music player" aria-label="Open music player"><svg class="vinyl"><use href="#i-vinyl"/></svg></button>
+    <div id="musicpanel" class="music-panel hidden" role="dialog" aria-label="Vinyl music player">
+        <div class="mp-head"><span class="mp-title">Vinyl player</span><button id="musicclose" class="mp-x" aria-label="Close">&times;</button></div>
+        <div class="deck" id="deck">
+            <svg viewBox="0 0 300 262" class="deck-svg" aria-hidden="true">
+                <defs>
+                    <radialGradient id="dkWood" cx="30%" cy="20%" r="95%"><stop offset="0" stop-color="#4a3326"/><stop offset="1" stop-color="#241812"/></radialGradient>
+                    <radialGradient id="dkLabel" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4b6c6"/><stop offset="1" stop-color="#d9708f"/></radialGradient>
+                    <linearGradient id="dkArm" x1="0" x2="1"><stop offset="0" stop-color="#9c8f84"/><stop offset=".5" stop-color="#efe6dc"/><stop offset="1" stop-color="#8b7f75"/></linearGradient>
+                </defs>
+                <rect x="3" y="3" width="294" height="256" rx="22" fill="url(#dkWood)" stroke="rgba(255,226,190,.22)"/>
+                <circle cx="128" cy="134" r="119" fill="#0d0b11" stroke="rgba(255,255,255,.12)"/>
+                <circle cx="128" cy="134" r="115" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="4"/>
+                <g id="record" class="record">
+                    <circle cx="128" cy="134" r="110" fill="#15121c"/>
+                    <g fill="none" stroke="#fff" stroke-opacity=".07">
+                        <circle cx="128" cy="134" r="104"/><circle cx="128" cy="134" r="98"/><circle cx="128" cy="134" r="92"/><circle cx="128" cy="134" r="86"/><circle cx="128" cy="134" r="80"/><circle cx="128" cy="134" r="74"/><circle cx="128" cy="134" r="68"/><circle cx="128" cy="134" r="62"/><circle cx="128" cy="134" r="56"/>
+                    </g>
+                    <g fill="none" stroke="#fff" stroke-opacity=".13"><circle cx="128" cy="134" r="95"/><circle cx="128" cy="134" r="71"/><circle cx="128" cy="134" r="59"/></g>
+                    <path d="M40 86A100 100 0 0 1 98 40" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M216 182A100 100 0 0 1 158 228" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="128" cy="134" r="40" fill="url(#dkLabel)"/>
+                    <circle cx="128" cy="134" r="31" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+                    <path d="M128 100a34 34 0 0 1 29 16" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>
+                    <text x="128" y="131" text-anchor="middle" font-size="9" fill="#6d2a40" font-family="Georgia,serif" letter-spacing="1.5">STUDYFLOW</text>
+                    <text x="128" y="143" text-anchor="middle" font-size="7" fill="#6d2a40" fill-opacity=".8" font-family="Georgia,serif" letter-spacing="1">lo-fi · 33 rpm</text>
+                    <circle cx="128" cy="134" r="4" fill="#15121c"/>
+                </g>
+                <circle cx="268" cy="38" r="17" fill="#2c211b" stroke="rgba(255,255,255,.2)"/>
+                <g id="arm" class="arm">
+                    <path d="M268 38V176" stroke="#000" stroke-opacity=".35" stroke-width="7" stroke-linecap="round" transform="translate(3 4)"/>
+                    <path d="M268 38V176" stroke="url(#dkArm)" stroke-width="6" stroke-linecap="round"/>
+                    <rect x="259" y="170" width="18" height="30" rx="4" fill="#d8cfc6" stroke="#6e645b" transform="rotate(8 268 175)"/>
+                    <rect x="262" y="194" width="12" height="8" rx="2" fill="#2a2420" transform="rotate(8 268 175)"/>
+                    <circle cx="268" cy="38" r="9" fill="#cfc5ba" stroke="#6e645b"/><circle cx="268" cy="38" r="3.2" fill="#6e645b"/>
+                </g>
+            </svg>
+            <button id="deckPlay" class="deck-hit" aria-label="Play or pause"></button>
+        </div>
+        <div class="mp-now"><span id="mpNow" class="mp-nowtext">Paste a YouTube link to drop the needle</span></div>
+        <div class="mp-ctrl">
+            <button id="mpPrev" class="mp-btn" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5.5v13L9 12z"/></svg></button>
+            <button id="mpPlay" class="mp-btn mp-big" aria-label="Play or pause"><svg viewBox="0 0 24 24"><path id="mpPlayIcon" d="M8 5.5v13l11-6.5z"/></svg></button>
+            <button id="mpNext" class="mp-btn" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5.5v13L15 12z"/></svg></button>
+            <button id="mpLoop" class="mp-btn mp-loop" aria-label="Loop mode" title="Loop playlist"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/><text id="mpLoopOne" x="12" y="15" text-anchor="middle" font-size="8" fill="currentColor" stroke="none" font-weight="700">1</text></svg></button>
+        </div>
+        <div class="mp-add">
+            <textarea id="youtubeurl" rows="2" placeholder="Paste one or more YouTube links (one per line)"></textarea>
+            <button id="playmusic" class="mp-addbtn">Add to playlist</button>
+        </div>
+        <div class="mp-listhead"><span id="mpCount">Playlist</span><button id="mpClear" class="mp-link">Clear all</button></div>
+        <ol id="mpList" class="mp-list"></ol>
+        <p class="mp-hint">Plays the links in order. Some videos block embedding and are skipped automatically.</p>
+        <div id="ytHost" class="yt-host" aria-hidden="true"></div>
+    </div>
+    <aside id="mascot">
+        <div id="bubble"></div>
+        <svg id="piano" viewBox="0 0 440 290" aria-label="Interactive mini piano"></svg>
+    </aside>
+
+    <div id="chatpanel" class="chat-panel hidden" aria-label="StudyFlow AI tutor">
+        <div class="chat-head">
+            <div><strong>StudyFlow AI Tutor</strong><span>Ask about your study material</span></div>
+            <button id="chatclose" class="chat-close" aria-label="Close chat">×</button>
+        </div>
+        <div id="chatmessages" class="chat-messages">
+            <div class="chat-message assistant">Hi! I'm your AI study tutor. Upload a document and ask me anything about it.</div>
+        </div>
+        <form id="chatform" class="chat-form">
+            <textarea id="chatinput" rows="1" placeholder="Ask a study question..." required></textarea>
+            <button type="submit" id="chatsend" aria-label="Send message">↑</button>
+        </form>
+    </div>
+    <div class="fab-row">
+        <button id="pianobtn" aria-label="Show or hide the mini piano" title="Mini piano"><svg class="ico "><use href="#i-piano"/></svg></button>
+        <button id="chatlaunch" class="chat-launch" aria-label="Open AI tutor"><svg class="ico "><use href="#i-sparkle"/></svg><b>AI Tutor</b></button>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="annotate.js"></script>
+    <script src="scene.js"></script>
+    <script src="timer.js"></script>
+    <script src="chill.js"></script>
+    <script src="music.js"></script>
+</body>
+</html>
